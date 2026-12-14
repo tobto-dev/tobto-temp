@@ -1,3 +1,4 @@
+
 ---
 import "../styles/global.css";
 
@@ -10,32 +11,22 @@ const {
   title = "Tobto",
   description = "Close to Beyond"
 } = Astro.props;
+
+const isUA = Astro.url.pathname.startsWith("/ua/");
+const lang = isUA ? "uk" : "en";
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 <head>
-
-<meta charset="utf-8" />
-<meta name="viewport"
-      content="width=device-width, initial-scale=1" />
-
-<title>{title}</title>
-
-<meta
-name="description"
-content={description} />
-
-<meta
-name="color-scheme"
-content="dark" />
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="color-scheme" content="dark" />
 </head>
 
 <body>
-
-<slot />
-
+  <slot />
 </body>
-
 </html>
