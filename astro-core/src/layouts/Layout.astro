@@ -1,24 +1,15 @@
 
 ---
+import MainLayout from "./MainLayout.astro";
 import LogoSystem from "../components/LogoSystem.astro";
 
 const { pageType = "sub", brand = "design" } = Astro.props;
-
-const isUA = Astro.url.pathname.startsWith("/ua/");
-const lang = isUA ? "uk" : "en";
 ---
 
-<!DOCTYPE html>
-<html lang={lang}>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-  </head>
-  <body>
-    <LogoSystem type={pageType} brand={brand} />
+<MainLayout>
+  <LogoSystem type={pageType} brand={brand} />
 
-    <main>
-      <slot />
-    </main>
-  </body>
-</html>
+  <main>
+    <slot />
+  </main>
+</MainLayout>
