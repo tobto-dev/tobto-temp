@@ -1,1 +1,210 @@
-<div>Logo OK</div>
+
+---
+const { type = "sub", brand = "music" } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const isUA = pathname.startsWith("/ua/");
+
+const englishPath = isUA ? pathname.replace(/^\/ua/, "") : pathname;
+const ukrainianPath = isUA ? pathname : `/ua${pathname}`;
+
+const prefix = isUA ? "/ua" : "";
+
+const navItems = [
+  { label: "ART", href: `${prefix}/art/`, key: "art" },
+  { label: "DESIGN", href: `${prefix}/design/`, key: "design" },
+  { label: "MUSIC", href: `${prefix}/music/`, key: "music" },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href={prefix || "/"} aria-label="TOBTO home">
+      <svg viewBox="0 0 126 16" role="img" aria-label="TOBTO">
+        <g class="logo-mark" fill="none" stroke="#D1D1D1" stroke-width="1.669">
+          <path d="M7.4 3V13 M13.4 3V13" />
+          <circle cx="35.2" cy="8" r="5.5" />
+          <rect x="57" y="2.5" width="12" height="11" />
+          <path d="M90.8 3V13 M96.8 3V13" />
+          <circle cx="118.6" cy="8" r="5.5" />
+        </g>
+      </svg>
+    </a>
+
+    <div class="header-controls">
+      <div class="language-switch">
+        <a href={englishPath} class={!isUA ? "active" : ""}>ENG</a>
+        <span>|</span>
+        <a href={ukrainianPath} class={isUA ? "active" : ""}>UA</a>
+      </div>
+
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="menu-panel">
+      <a href="#contacts">Contacts</a>
+      <a href="https://viber.click/380631218791">Viber</a>
+      <a href="https://wa.me/380631218791">WhatsApp</a>
+      <a href="tel:+380631218791">Call</a>
+      <a href="mailto:info@tobto.org">Email</a>
+    </div>
+  </div>
+
+  <nav class="section-nav">
+    {navItems.map(item => (
+      <a
+        href={item.href}
+        class={brand === item.key ? "active" : ""}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    color: #eee;
+    background: rgba(0,0,0,.5);
+    backdrop-filter: blur(8px);
+    font-family: sans-serif;
+    text-transform: uppercase;
+  }
+
+  .header-inner {
+    height: 56px;
+    padding: 0 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .logo svg {
+    display: block;
+    width: 120px;
+    height: 16px;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .language-switch {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    font-size: 11px;
+  }
+
+  .language-switch a,
+  .section-nav a {
+    color: #999;
+    text-decoration: none;
+    transition: color .25s;
+  }
+
+  .language-switch a.active,
+  .language-switch a:hover,
+  .section-nav a.active,
+  .section-nav a:hover {
+    color: #eee;
+  }
+
+  .menu-toggle {
+    width: 28px;
+    height: 28px;
+    padding: 5px 2px;
+    border: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 1px;
+    width: 24px;
+    background: #ddd;
+  }
+
+  .menu-panel {
+    display: none;
+    position: absolute;
+    top: 48px;
+    right: 4rem;
+    min-width: 150px;
+    padding: 18px;
+    background: rgba(35,35,35,.96);
+    border: 1px solid #444;
+  }
+
+  .menu-panel.open {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .menu-panel a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 12px;
+  }
+
+  .section-nav {
+    height: 44px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-bottom: 1px solid #444;
+    font-size: 12px;
+    letter-spacing: .04em;
+  }
+
+  @media (max-width: 768px) {
+    .header-inner {
+      padding: 0 1rem;
+    }
+
+    .header-controls {
+      gap: 18px;
+    }
+
+    .menu-panel {
+      right: 1rem;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector(".menu-toggle");
+  const panel = document.querySelector(".menu-panel");
+
+  toggle?.addEventListener("click", () => {
+    const opened = panel?.classList.toggle("open") ?? false;
+    toggle.setAttribute("aria-expanded", String(opened));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      panel &&
+      toggle &&
+      !panel.contains(event.target as Node) &&
+      !toggle.contains(event.target as Node)
+    ) {
+      panel.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+</script>
