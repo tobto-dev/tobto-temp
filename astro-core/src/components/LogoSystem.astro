@@ -1,12 +1,19 @@
 
----
 const { type = "sub", brand = "music" } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const isUA = pathname.startsWith("/ua/");
 
-const englishPath = isUA ? pathname.replace(/^\/ua/, "") : pathname;
-const ukrainianPath = isUA ? pathname : `/ua${pathname}`;
+const englishPath = isUA
+  ? pathname.replace(/^\/ua(?=\/|$)/, "") || "/"
+  : pathname;
+
+const ukrainianPath = isUA
+  ? pathname
+  : pathname === "/"
+    ? "/ua/"
+    : `/ua${pathname}`;
+
 
 const prefix = isUA ? "/ua" : "";
 
