@@ -1,0 +1,7 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout brand="music">
+  <h1>Музика</h1>
+</Layout>
