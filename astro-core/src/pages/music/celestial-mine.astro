@@ -1,0 +1,90 @@
+
+---
+import Layout from '../../layouts/Layout.astro';
+
+---
+
+<Layout brand="music">
+  <main class="album">
+    <header>
+      <p class="eyebrow">TOBTO MUSIC · ARCHIVE / ALBUM</p>
+      <h1>CELESTIAL MINE</h1>
+      <h2>Mist Of Dance</h2>
+      <p class="year">1996 · Kyiv, Ukraine</p>
+    </header>
+
+    <section class="intro">
+      <p>
+        An album by Celestial Mine.
+        A work returning to the world after many years.
+      </p>
+    </section>
+
+    <section>
+      <h3>The Album</h3>
+      <p>
+        Originally presented in Kyiv in 1996,
+        Mist Of Dance is now being prepared for
+        a new edition under the TOBTO Music label.
+      </p>
+    </section>
+
+    <section>
+      <h3>Tracklist</h3>
+      <p>Complete tracklist coming soon.</p>
+    </section>
+
+    <section>
+      <h3>Licensing</h3>
+      <p>
+        For music licensing and professional inquiries:
+        <a href="mailto:music@tobto.org">Contact TOBTO Music</a>
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .album {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12vh 7vw;
+    color: #d0d0d0;
+  }
+
+  header {
+    margin-bottom: 5rem;
+  }
+
+  .eyebrow, .year {
+    color: #888;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+  }
+
+  h2 {
+    font-weight: 300;
+    font-size: 1.8rem;
+  }
+
+  section {
+    margin: 4rem 0;
+    line-height: 1.8;
+  }
+
+  h3 {
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  a {
+    color: #ddd;
+  }
+</style>
