@@ -63,13 +63,13 @@ import album from '../../data/music/celestial-mine-mist-of-dance.json';
   </p>
 </section>
 
-    </section>
-
     <section>
       <h3>Licensing</h3>
       <p>
         For music licensing and professional inquiries:
-        <a href="mailto:music@tobto.org">Contact TOBTO Music</a>
+     <a href={`mailto:${album.licensing.contact}`}>
+  Contact TOBTO Music
+</a>
       </p>
     </section>
   </main>
@@ -119,9 +119,10 @@ import album from '../../data/music/celestial-mine-mist-of-dance.json';
     color: #ddd;
   }
 
-.tracklist ol {
+.tracklist {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .tracklist li {
