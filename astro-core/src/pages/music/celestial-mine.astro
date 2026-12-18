@@ -6,12 +6,18 @@ import album from '../../data/music/celestial-mine-mist-of-dance.json';
 
 <Layout brand="music">
   <main class="album">
-    <header>
-      <p class="eyebrow">TOBTO MUSIC · ARCHIVE / ALBUM</p>
-      <h1>CELESTIAL MINE</h1>
-      <h2>Mist Of Dance</h2>
-      <p class="year">1996 · Kyiv, Ukraine</p>
-    </header>
+    
+<header>
+  <p class="eyebrow">{album.label} · ARCHIVE / ALBUM</p>
+  <h1>{album.artist}</h1>
+  <h2>{album.title}</h2>
+  <p class="year">
+    Original album · {album.history.original_year} · {album.history.city}, {album.history.country}
+  </p>
+  <p class="year">
+    {album.edition.label} edition · {album.edition.planned_release_year} · In preparation
+  </p>
+</header>
 
     <section class="intro">
       <p>
