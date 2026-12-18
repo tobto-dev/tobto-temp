@@ -39,29 +39,23 @@ import album from '../../data/music/celestial-mine-mist-of-dance.json';
   </p>
 </section>
 
-    <section>
-      <h3>Tracklist</h3>
-     
-
-<section class="tracklist">
+    
+<section>
   <h3>Tracklist</h3>
-  <ol>
-    <li><span>Tractor</span><time>3:46</time></li>
-    <li><span>Leave Him Alive</span><time>5:08</time></li>
-    <li><span>Every Fall In Love</span><time>4:37</time></li>
-    <li><span>Mist Of Dance</span><time>9:41</time></li>
-    <li><span>Drop</span><time>5:19</time></li>
-    <li><span>She's My Woman</span><time>3:17</time></li>
-    <li><span>Little Boy</span><time>5:46</time></li>
-    <li><span>Letter</span><time>4:18</time></li>
-    <li><span>Wind</span><time>4:49</time></li>
-    <li><span>Barbarians</span><time>4:45</time></li>
-    <li><span>Out Of The Time</span><time>4:29</time></li>
+
+  <ol class="tracklist">
+    {album.tracks.map((track) => (
+      <li>
+        <span>{track.title}</span>
+        <time>{track.duration}</time>
+      </li>
+    ))}
   </ol>
-  <p class="duration">Total duration: 57:55</p>
+
+  <p class="duration">
+    Total duration: {album.total_duration}
+  </p>
 </section>
-
-
 
     </section>
 
