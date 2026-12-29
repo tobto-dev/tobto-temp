@@ -1,3 +1,4 @@
+---
 
 const { type = "sub", brand = "music" } = Astro.props;
 
@@ -26,17 +27,34 @@ const navItems = [
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href={prefix || "/"} aria-label="TOBTO home">
-      <svg viewBox="0 0 126 16" role="img" aria-label="TOBTO">
-        <g class="logo-mark" fill="none" stroke="#D1D1D1" stroke-width="1.669">
-          <path d="M7.4 3V13 M13.4 3V13" />
-          <circle cx="35.2" cy="8" r="5.5" />
-          <rect x="57" y="2.5" width="12" height="11" />
-          <path d="M90.8 3V13 M96.8 3V13" />
-          <circle cx="118.6" cy="8" r="5.5" />
-        </g>
-      </svg>
-    </a>
+  <a class="logo" href={prefix || "/"} aria-label="TOBTO home">
+  <svg id="logo" xmlns="http://www.w3.org/2000/svg"
+    width="120" height="16" viewBox="0 0 126 16"
+    style="fill:none;stroke:#D1D1D1;stroke-width:1.669;stroke-linecap:round;stroke-linejoin:round;">
+
+    <g class="logo-part left-2">
+      <line x1="7.4" y1="1.6" x2="7.4" y2="13.4"/>
+      <line x1="13.4" y1="1.6" x2="1.4" y2="1.6"/>
+    </g>
+
+    <g class="logo-part left-1">
+      <circle cx="35.2" cy="7.5" r="6"/>
+    </g>
+
+    <g class="logo-center">
+      <rect x="57" y="1.5" width="12" height="12"/>
+    </g>
+
+    <g class="logo-part right-1">
+      <line x1="90.8" y1="1.6" x2="90.8" y2="13.4"/>
+      <line x1="96.8" y1="1.6" x2="84.8" y2="1.6"/>
+    </g>
+
+    <g class="logo-part right-2">
+      <circle cx="118.6" cy="7.5" r="6"/>
+    </g>
+  </svg>
+</a>
 
     <div class="header-controls">
       <div class="language-switch">
@@ -94,11 +112,11 @@ const navItems = [
     position: relative;
   }
 
-  .logo svg {
-    display: block;
-    width: 120px;
-    height: 16px;
-  }
+  .logo img {
+  display: block;
+  width: 120px;
+  height: 16px;
+}
 
   .header-controls {
     display: flex;
@@ -113,20 +131,21 @@ const navItems = [
     font-size: 11px;
   }
 
-  .language-switch a,
+.language-switch a, 
 .section-nav a {
   color: #1edeff;
   text-decoration: none;
   transition: color .25s, transform .3s ease;
 }
 
+ 
 .language-switch a.active,
 .language-switch a:hover,
 .section-nav a.active,
 .section-nav a:hover {
   color: #1edeff;
 }
-  
+
 
   .menu-toggle {
     width: 28px;
@@ -196,23 +215,114 @@ const navItems = [
 </style>
 
 <script>
-  const toggle = document.querySelector(".menu-toggle");
-  const panel = document.querySelector(".menu-panel");
+  import anime from 'animejs/lib/anime.es.js';
 
-  toggle?.addEventListener("click", () => {
-    const opened = panel?.classList.toggle("open") ?? false;
-    toggle.setAttribute("aria-expanded", String(opened));
+  // LOGO — початкова анімація
+  const logo = document.getElementById('logo');
+
+  if (logo) {
+    anime({
+      targets: '#logo .left-2',
+      translateX: [-260, 0],
+      opacity: [0, 1],
+      duration: 1600,
+      easing: 'easeOutExpo'
+    });
+
+    anime({
+      targets: '#logo .left-1',
+      translateX: [-140, 0],
+      opacity: [0, 1],
+      duration: 1600,
+      delay: 120,
+      easing: 'easeOutExpo'
+    });
+
+    anime({
+      targets: '#logo .right-1',
+      translateX: [140, 0],
+      opacity: [0, 1],
+      duration: 1600,
+      delay: 120,
+      easing: 'easeOutExpo'
+    });
+
+    anime({
+      targets: '#logo .right-2',
+      translateX: [260, 0],
+      opacity: [0, 1],
+      duration: 1600,
+      easing: 'easeOutExpo'
+    });
+
+    anime({
+      targets: '#logo .logo-center',
+      scale: [0.9, 1],
+      opacity: [0, 1],
+      duration: 1200,
+      delay: 300,
+      easing: 'easeOutExpo'
+    });
+
+    logo.addEventListener('mouseenter', () => {
+      anime({ targets: '#logo .left-2', translateX: -20, duration: 400, easing: 'easeOutQuad' });
+      anime({ targets: '#logo .left-1', translateX: -10, duration: 400, easing: 'easeOutQuad' });
+      anime({ targets: '#logo .right-1', translateX: 10, duration: 400, easing: 'easeOutQuad' });
+      anime({ targets: '#logo .right-2', translateX: 20, duration: 400, easing: 'easeOutQuad' });
+    });
+
+    logo.addEventListener('mouseleave', () => {
+      anime({ targets: '#logo .logo-part', translateX: 0, duration: 500, easing: 'easeOutExpo' });
+    });
+
+    logo.addEventListener('click', () => {
+      anime({ targets: '#logo .logo-part', scaleX: [1, 0.88, 1], duration: 220, easing: 'easeInOutQuad' });
+    });
+  }
+
+  // MENU
+  const toggle = document.querySelector('.menu-toggle');
+  const panel = document.querySelector('.menu-panel');
+
+  toggle?.addEventListener('click', () => {
+    const opened = panel?.classList.toggle('open') ?? false;
+    toggle.setAttribute('aria-expanded', String(opened));
+
+    if (opened) {
+      anime({
+        targets: '.menu-panel.open a',
+        opacity: [0, 1],
+        translateY: [6, 0],
+        delay: anime.stagger(55),
+        duration: 260,
+        easing: 'easeOutQuad'
+      });
+    }
   });
 
-  document.addEventListener("click", (event) => {
+// TEXT STAGGER — IntersectionObserver
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    entry.target.classList.toggle('visible', entry.isIntersecting);
+  });
+}, {
+  threshold: 0.15,
+  rootMargin: '0px 0px -20% 0px'
+});
+
+document.querySelectorAll('.line').forEach(line => {
+  observer.observe(line);
+});
+
+  document.addEventListener('click', (event) => {
     if (
       panel &&
       toggle &&
       !panel.contains(event.target as Node) &&
       !toggle.contains(event.target as Node)
     ) {
-      panel.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
+      panel.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
     }
   });
 </script>

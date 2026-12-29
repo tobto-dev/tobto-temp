@@ -3,5 +3,239 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout brand="design">
-  <h1>Design</h1>
+
+  <!-- FIRST SECTION: PORTFOLIO -->
+  <section class="first">
+    <div class="container">
+
+      <div class="left">
+
+        <div class="card">
+          <h4>Logo</h4>
+          <p class="line" style="--i:0">
+            Order unique custom made logotype for your business,
+            which works 24/7/365 in every environment.
+          </p>
+        </div>
+
+        <div class="card">
+          <h4>Prices</h4>
+          <ul>
+            <li class="line" style="--i:0">
+              $100 - 1 raster image, clear, PNG, 72dpi
+            </li>
+            <li class="line" style="--i:1">
+              $250 - 3 prototypes, 3 corrections, vector, AI, EPS, JPG, 300dpi
+            </li>
+            <li class="line" style="--i:2">
+              $600 - 10 prototypes, unlimited corrections, vector, AI, EPS, JPG, 300dpi, mockups.
+            </li>
+          </ul>
+          <p class="line" style="--i:3">
+            From logos to systems — clarity scales.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="right">
+        <img src="/img/abstrkt-audio-logo.png" alt="Abstrkt, music producer, logo design" loading="lazy" decoding="async" />
+        <img src="/img/arl-logo.png" alt="Arl logo design by Y.P." loading="lazy" decoding="async" />
+        <img src="/img/arte-factual-logo.png" alt="Arte Factual, art objects photo, logo by Y.P." loading="lazy" decoding="async" />
+        <img src="/img/elite-real-estate-logo.png" alt="Elite Real Estate logo by Y.P." loading="lazy" decoding="async" />
+        <img src="/img/exlr-logo.png" alt="Exlr logo design by Y.P." loading="lazy" decoding="async" />
+        <img src="/img/real-estate-logo.png" alt="Real Estate logo design by Y.P." loading="lazy" decoding="async" />
+        <img src="/img/rema-logo.png" alt="Rema logo design by Y.P." loading="lazy" decoding="async" />
+        <img src="/img/tylers-logo.png" alt="Tylers logo design by Y.P." loading="lazy" decoding="async" />
+        <img src="/img/waypoint-logo.png" alt="Waypoint logo design by Y.P." loading="lazy" decoding="async" />
+        <div class="scroll-index">01</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECOND SECTION: CONTACT -->
+  <section class="second">
+    <h2>
+      <span class="line" style="--i:0">Mail your inquiries to:</span>
+      <a class="line" style="--i:1" href="mailto:hello@tobto.org">
+        hello@tobto.org
+      </a>
+    </h2>
+  </section>
+
+  <!-- THIRD SECTION: SOCIAL -->
+  <section class="third">
+    <div class="links">
+      <ul>
+        <li class="line" style="--i:0">
+          <a href="https://www.instagram.com/yp_minimal_logo/" rel="nofollow">Instagram</a>
+        </li>
+        <li class="line" style="--i:1">
+          <a href="https://www.behance.net/tobto" rel="nofollow">Behance</a>
+        </li>
+        <li class="line" style="--i:2">
+          <a href="https://dribbble.com/tobto" rel="nofollow">Dribbble</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
 </Layout>
+
+<style>
+
+.first {
+  height: 100vh;
+  position: relative;
+  scroll-snap-align: start;
+}
+
+ .container {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  width: 100%;
+  height: calc(100dvh - 100px);
+  display: flex;
+  overflow: hidden;
+}
+
+  .left {
+    width: 50%;
+    height: 100%;
+    padding: .5vw;
+    position: relative;
+    overflow-y: auto;
+    font-size: clamp(.9rem, 1.1vw, 1.15rem);
+    line-height: 1.6;
+    letter-spacing: .04em;
+  }
+
+  .left h4 {
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    line-height: 1.25;
+    margin-bottom: .6em;
+  }
+
+  .card {
+    min-height: 50%;
+    padding: 1em;
+    border-bottom: var(--border-bottom);
+  }
+
+  .right {
+    width: 50%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    scrollbar-width: none;
+  }
+
+  .right::-webkit-scrollbar {
+    display: none;
+  }
+
+  .right img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+  }
+
+  .scroll-index {
+    position: sticky;
+    bottom: 12px;
+    font-size: 12px;
+    color: #aaa;
+    z-index: 5;
+    pointer-events: none;
+    margin-left: 12px;
+  }
+
+  .second,
+  .third {
+    height: 100vh;
+    position: relative;
+    scroll-snap-align: start;
+    background: #000;
+  }
+
+  .second h2,
+  .third .links {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+    width: 96%;
+    left: 0;
+    line-height: 1.2em;
+    font-size: calc(1rem + 3vw);
+  }
+
+  .third .links {
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+  }
+
+  .third ul {
+    display: inline-block;
+    text-align: left;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .third li + li {
+    margin-top: 1.8rem;
+  }
+
+  :global(main) {
+  padding-top: 0;
+}
+
+  @media (max-width: 768px) {
+    .left {
+      font: 500 13px/2em sans-serif;
+    }
+
+    .left p {
+      padding-top: 3em;
+    }
+  }
+</style>
+
+<script>
+const right = document.querySelector('.right');
+const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+
+if (right && !isTouchDevice) {
+  let current = right.scrollTop;
+  let target = right.scrollTop;
+  const ease = 0.08;
+
+  right.addEventListener('wheel', (e) => {
+    e.preventDefault();
+
+    target += e.deltaY;
+    target = Math.max(
+      0,
+      Math.min(target, right.scrollHeight - right.clientHeight)
+    );
+  }, { passive: false });
+
+  function smoothScroll() {
+    current += (target - current) * ease;
+
+    if (Math.abs(target - current) < 0.1) {
+      current = target;
+    }
+
+    right.scrollTop = current;
+    requestAnimationFrame(smoothScroll);
+  }
+
+  smoothScroll();
+}
+</script>

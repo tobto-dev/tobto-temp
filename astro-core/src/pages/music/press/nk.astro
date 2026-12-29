@@ -1,10 +1,33 @@
+
 ---
 import Layout from '../../../layouts/Layout.astro';
 ---
 
 <Layout brand="music">
-  <section>
-    <h1>Nebesna Kopalyna</h1>
-    <p>Press Kit</p>
-  </section>
+  <main class="press-kit">
+    <section>
+      <h1>NEBESNA KOPALYNA</h1>
+      <p class="subtitle">Press-kit</p>
+    </section>
+  </main>
 </Layout>
+
+<style>
+  .press-kit {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12vh 7vw;
+  }
+
+  .press-kit h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+  }
+
+  .subtitle {
+    color: #888;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+  }
+</style>
